@@ -1,0 +1,116 @@
+{% load static %}
+{% include 'header.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Update Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            background: url("{% static 'images/background.png' %}") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-area {
+            flex: 1; /* fills available space */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background-color: rgba(255, 255, 255, 0.95); /* slightly transparent */
+            padding: 30px 25px;
+        }
+
+        h3 {
+            font-weight: 600;
+        }
+
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .btn-group-custom {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background-color: #343a40;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #495057;
+        }
+
+        .btn-secondary:hover {
+            background-color: #6c757d;
+        }
+    </style>
+</head>
+
+<body>
+<div class="page-wrapper">
+
+    <div class="content-area">
+        <div class="profile-card card border-0">
+            <h3 class="text-center mb-4">Update Profile</h3>
+
+            <form method="POST" action="{% url 'user_updates' userup.id %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" value="{{ userup.name }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ userup.email }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="text" name="phone" class="form-control" value="{{ userup.phone }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <input type="text" name="address" class="form-control" value="{{ userup.address }}">
+                </div>
+
+                <div class="btn-group-custom">
+                    <a href="{% url 'user_views' %}" class="btn btn-secondary flex-fill">Cancel</a>
+                    <button type="submit" class="btn btn-primary flex-fill">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% include 'footer.html' %}
+</div>
+</body>
+</html>

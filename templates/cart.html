@@ -1,0 +1,151 @@
+{% load static %}
+{% include 'header.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Your Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url("{% static 'images/background.png' %}") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-area {
+            flex: 1;
+            margin-top: 70px;
+            margin-bottom: 30px;
+            padding: 30px;
+        }
+
+        h2 {
+            font-weight: 700;
+            color: #343a40;
+        }
+
+        table th, table td {
+            vertical-align: middle;
+            text-align: center;
+            background-color: rgba(255,255,255,0.9); /* optional subtle contrast for readability */
+        }
+
+        .btn-custom {
+            border-radius: 6px;
+            padding: 10px 20px;
+            font-weight: 500;
+        }
+
+        .btn-place {
+            background-color: #343a40;
+            color: #fff;
+        }
+
+        .btn-place:hover {
+            background-color: #495057;
+            color: #fff;
+        }
+
+        .btn-continue {
+            background-color: #6c757d;
+            color: #fff;
+        }
+
+        .btn-continue:hover {
+            background-color: #5a6268;
+            color: #fff;
+        }
+
+        .alert-empty {
+            background-color: rgba(255, 243, 207, 0.9);
+            color: #856404;
+            border-radius: 6px;
+            padding: 20px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <div class="content-area">
+        <div class="container py-5">
+
+            <h2 class="text-center mb-5">Your Cart</h2>
+
+            {% if products %}
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered shadow-sm">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in products %}
+                        <tr>
+                            <td>{{ p.name }}</td>
+                            <td>{{ p.qty }}</td>
+                            <td>₹ {{ p.price }}</td>
+                            <td>₹ {{ p.subtotal }}</td>
+                            <td>
+                                <a href="{% url 'remove_from_cart' p.id %}" 
+                                   class="btn btn-danger btn-sm" 
+                                   onclick="return confirm('Remove this item from cart?');">
+                                    Remove
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        <tr>
+                            <th colspan="3" class="text-end">Total</th>
+                            <th colspan="2">₹ {{ total }}</th>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center mt-4 d-flex justify-content-center gap-3">
+                <a href="{% url 'place_order' %}" class="btn btn-place btn-custom btn-lg">
+                    Place Order
+                </a>
+                <a href="{% url 'menu' %}" class="btn btn-continue btn-custom btn-lg">
+                    Continue Ordering
+                </a>
+            </div>
+
+            {% else %}
+                <div class="alert alert-empty text-center">
+                    Your cart is empty.
+                </div>
+                <div class="text-center mt-3">
+                    <a href="{% url 'menu' %}" class="btn btn-place btn-custom btn-lg">
+                        Go to Menu
+                    </a>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    {% include 'footer.html' %}
+
+</div>
+
+</body>
+</html>
